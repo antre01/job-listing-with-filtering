@@ -1,0 +1,255 @@
+@use "../variables/" as v;
+
+.filter-panel {
+  position: relative;
+  width: calc(100% - (9rem * 2));
+  top: 0;
+  margin: 6.8125rem auto 1.5rem auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 1.25rem 2.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0px 12px 24px -14px var(--Green-Regular);
+  z-index: 10;
+
+  @include v.breakpoint(medium) {
+    width: calc(100% - (3rem * 2));
+  }
+
+  @include v.breakpoint(small) {
+    width: calc(100% - (1.5rem * 2));
+    padding-inline: 1.5rem;
+  }
+
+  .filter-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+
+    .filter-item {
+      display: flex;
+      border-radius: 0.2rem;
+      overflow: hidden;
+
+      span {
+        font-size: 0.9375rem;
+        font-weight: 700;
+        color: var(--Green-Regular);
+        background: var(--Whiteish-Green-Bg);
+        padding: 0.425rem 0.5rem 0.2875rem 0.5rem;
+        user-select: none;
+      }
+
+      button {
+        font-size: 0.9375rem;
+        font-weight: 700;
+        color: white;
+        background: var(--Green-Regular);
+        padding: 0.425rem 0.5rem 0.2875rem 0.5rem;
+        border: none;
+        outline: none;
+        cursor: pointer;
+        transition: background-color 0.3s ease-in-out;
+        display: flex;
+        align-items: center;
+
+        &:hover {
+          background-color: var(--Green-Dark);
+        }
+      }
+    }
+  }
+
+  .clear-button {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--Gray);
+    background: none;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: color 0.3s ease-in-out;
+
+    &:hover {
+      color: var(--Green-Regular);
+      text-decoration: underline;
+    }
+  }
+}
+
+main {
+  width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  z-index: 2;
+  margin-top: 13rem;
+
+  &.has-filters {
+    margin-top: 0;
+
+    @include v.breakpoint(small) {
+      margin-top: 4rem;
+    }
+  }
+
+  .cards-container {
+    width: calc(100% - (9rem * 2));
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-block: 0 5rem;
+
+    @include v.breakpoint(medium) {
+      width: calc(100% - (3rem * 2));
+    }
+
+    @include v.breakpoint(small) {
+      width: calc(100% - (1.5rem * 2));
+      gap: 3.125rem;
+      padding-block: 0 5rem;
+    }
+
+    .card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      padding: 1.875rem 2.5rem;
+      border-radius: 0.5rem;
+      box-shadow: 0px 12px 24px -14px var(--Green-Regular);
+      border-left: 5px solid transparent;
+      transition: border-left 0.3s;
+
+      &.featured {
+        border-left-color: var(--Green-Regular);
+      }
+
+      @include v.breakpoint(large) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      @include v.breakpoint(small) {
+        padding-top: 2.25rem;
+        padding-inline: 1.5rem;
+      }
+
+      .left {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+
+        @include v.breakpoint(small) {
+          position: relative;
+          flex-direction: column;
+          align-items: flex-start;
+          padding-top: 0.25rem;
+        }
+
+        img {
+          @include v.breakpoint(small) {
+            position: absolute;
+            top: -67px;
+            height: 60px;
+          }
+        }
+
+        .card-content {
+          height: 88px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-around;
+
+          .company {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+
+            h3 {
+              color: var(--Green-Regular);
+              font-size: 0.9375rem;
+              margin-right: 0.5rem;
+            }
+
+            .badge {
+              font-size: 0.75rem;
+              font-weight: 700;
+              color: white;
+              padding: 0.1rem 0.5rem 0.025rem 0.5rem;
+              border-radius: 999px;
+              text-transform: uppercase;
+            }
+
+            .new {
+              background: var(--Green-Regular);
+            }
+
+            .featured {
+              background: var(--Green-Dark);
+            }
+          }
+
+          h2 {
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: color 0.3s;
+            &:hover {
+              color: var(--Green-Regular);
+            }
+          }
+
+          .details {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--Gray);
+            font-size: 0.9375rem;
+          }
+        }
+      }
+
+      .tags {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.875rem;
+        min-width: 0;
+        flex-shrink: 1;
+
+        @include v.breakpoint(large) {
+          justify-content: flex-start;
+          border-top: 0.5px solid var(--Gray);
+          padding-top: 1rem;
+        }
+
+        button {
+          font-size: 0.9375rem;
+          font-weight: 700;
+          color: var(--Green-Regular);
+          background: var(--Whiteish-Green-Bg);
+          padding: 0.425rem 0.5rem 0.2875rem 0.5rem;
+          border: none;
+          outline: none;
+          border-radius: 0.2rem;
+          transition: all 0.3s ease-in-out;
+          cursor: pointer;
+
+          &:hover {
+            color: white;
+            background-color: var(--Green-Regular);
+          }
+        }
+      }
+    }
+  }
+}

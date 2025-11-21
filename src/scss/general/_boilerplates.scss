@@ -1,0 +1,38 @@
+@use "../variables/" as v;
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "League Spartan", Arial, Helvetica, sans-serif;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--Whiteish-Green-Bg);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 9rem;
+    background-color: var(--Green-Regular);
+    background-image: url("/bg-header-desktop.svg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+
+    @include v.breakpoint(small) {
+      background-image: url("/bg-header-mobile.svg");
+    }
+  }
+}
